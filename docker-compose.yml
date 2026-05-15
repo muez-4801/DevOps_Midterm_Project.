@@ -1,0 +1,23 @@
+services:
+  redis-db:
+    image: redis:alpine
+    # تأمين حفظ البيانات 
+    volumes:
+      - redis_data:/data
+
+  app1:
+    build: ./app1
+    ports:
+      - "5001:5001"
+    depends_on:
+      - redis-db
+
+  app2:
+    build: ./app2
+    ports:
+      - "5002:5002"
+    depends_on:
+      - redis-db
+
+volumes:
+  redis_data:
