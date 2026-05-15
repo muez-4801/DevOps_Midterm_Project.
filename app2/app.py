@@ -8,7 +8,7 @@ app = Flask(__name__)
 cache = redis.Redis(host='redis-db', port=6379, decode_responses=True)
 
 HTML_DASHBOARD = """
-<h1>DevOpsHub - Dashboard</h1>
+<h1>DevOpsHub - Real-time Dashboard</h1>
 <p>Total Messages Collected: {{ msg_count }}</p>
 <p>Total Website Visits: {{ visits }}</p>
 <br>
